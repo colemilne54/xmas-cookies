@@ -2,36 +2,62 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Christmas Cookies</title>
 <style>
   :root { --red:#b3262e; --ink:#2a2220; --paper:#fffaf3; --line:#eadfd0; --muted:#7a6b63; }
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust:100%; }
   body { margin:0; background:var(--paper); color:var(--ink);
-         font:18px/1.5 Georgia, "Times New Roman", serif; }
-  main { max-width:680px; margin:0 auto; padding:24px 18px 64px; }
-  h1 { font-size:1.9rem; margin:0 0 4px; color:var(--red); }
+         font:19px/1.5 Georgia, "Times New Roman", serif;
+         -webkit-tap-highlight-color:transparent; }
+  main { max-width:1100px; margin:0 auto;
+         padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 72px max(20px,env(safe-area-inset-left)); }
+  h1 { font-size:2rem; margin:0 0 4px; color:var(--red); }
   .sub { color:var(--muted); margin:0 0 20px; font-style:italic; }
-  nav { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px; }
-  nav a { padding:6px 14px; border:1px solid var(--red); border-radius:99px;
-          color:var(--red); text-decoration:none; font-size:.9rem; }
-  nav a:hover { background:var(--red); color:#fff; }
-  article { margin-bottom:56px; scroll-margin-top:16px; }
-  h2 { font-size:1.5rem; margin:0 0 10px; border-bottom:2px solid var(--red); padding-bottom:6px; }
-  .meta { display:flex; gap:20px; flex-wrap:wrap; color:var(--muted); font-size:.9rem; margin-bottom:18px; }
+
+  nav { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px; }
+  nav a { padding:12px 20px; min-height:44px; border:1px solid var(--red); border-radius:99px;
+          color:var(--red); text-decoration:none; font-size:1rem; }
+  nav a:active { background:var(--red); color:#fff; }
+
+  article { margin-bottom:64px; scroll-margin-top:16px; }
+  h2 { font-size:1.7rem; margin:0 0 10px; border-bottom:2px solid var(--red); padding-bottom:8px; }
+  .meta { display:flex; gap:8px 28px; flex-wrap:wrap; color:var(--muted); font-size:1rem; margin-bottom:8px; }
   .meta b { color:var(--ink); }
-  h3 { font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--red); margin:24px 0 8px; }
-  ul.ing { list-style:none; padding:0; margin:0; }
-  ul.ing li { padding:8px 0; border-bottom:1px solid var(--line); cursor:pointer; }
-  ul.ing li::before { content:"○"; color:var(--red); margin-right:10px; }
+  h3 { font-size:.85rem; letter-spacing:.12em; text-transform:uppercase; color:var(--red); margin:24px 0 6px; }
+
+  ul.ing, ol.steps { list-style:none; padding:0; margin:0; }
+  ul.ing li, ol.steps li { border-bottom:1px solid var(--line); cursor:pointer;
+          -webkit-user-select:none; user-select:none; }
+  ul.ing li { padding:14px 0 14px 34px; position:relative; min-height:48px; }
+  ul.ing li::before { content:"○"; color:var(--red); position:absolute; left:4px; }
   ul.ing li.done { color:#aaa; text-decoration:line-through; }
   ul.ing li.done::before { content:"●"; }
-  ol.steps { padding-left:0; margin:0; list-style:none; counter-reset:s; }
-  ol.steps li { counter-increment:s; padding:10px 0 10px 40px; position:relative; border-bottom:1px solid var(--line); cursor:pointer; }
-  ol.steps li::before { content:counter(s); position:absolute; left:0; top:10px; width:28px; height:28px;
-          border-radius:50%; background:var(--red); color:#fff; text-align:center; line-height:28px; font-size:.85rem; }
+
+  ol.steps { counter-reset:s; }
+  ol.steps li { counter-increment:s; padding:16px 0 16px 52px; position:relative; }
+  ol.steps li::before { content:counter(s); position:absolute; left:0; top:16px; width:34px; height:34px;
+          border-radius:50%; background:var(--red); color:#fff; text-align:center; line-height:34px; font-size:1rem; }
   ol.steps li.done { opacity:.4; }
-  .tip { color:var(--muted); font-size:.85rem; margin-top:8px; }
+
+  /* Portrait iPad and up: roomier type, comfortable reading width */
+  @media (min-width:700px) {
+    body { font-size:21px; }
+    main { padding-top:max(36px,env(safe-area-inset-top)); }
+    h1 { font-size:2.4rem; }
+    h2 { font-size:2rem; }
+  }
+
+  /* Landscape iPad / desktop: ingredients pinned left, steps on the right */
+  @media (min-width:900px) {
+    .cols { display:grid; grid-template-columns:minmax(300px,2fr) 3fr; gap:0 48px; align-items:start; }
+    .col-ing { position:sticky; top:16px; max-height:calc(100vh - 32px); overflow:auto; }
+    .col-ing h3, .col-dir h3 { margin-top:20px; }
+  }
+
+  /* Short landscape screens: don't let the sticky column outgrow the viewport */
+  @media (min-width:900px) and (max-height:600px) { .col-ing { position:static; max-height:none; } }
 </style>
 </head>
 <body>
@@ -52,6 +78,8 @@
       <span><b>Total</b> 4 hr 30 min</span>
     </div>
 
+    <div class="cols">
+    <section class="col-ing">
     <h3>Ingredients</h3>
     <ul class="ing">
       <li>4 egg whites</li>
@@ -63,7 +91,9 @@
       <li>1 cup (155 g) semi-sweet chocolate chips</li>
       <li>5 small peppermint canes or candies (70 g)</li>
     </ul>
+    </section>
 
+    <section class="col-dir">
     <h3>Directions</h3>
     <ol class="steps">
       <li>Preheat oven to 200°. Line two sheet pans with parchment paper.</li>
@@ -74,6 +104,8 @@
       <li>Microwave chocolate chips in 30-second intervals, stirring between each, until melted and smooth.</li>
       <li>One cookie at a time, dip the bottom in chocolate and let the excess drip off. Sprinkle with crushed peppermints and return to the baking sheet. Refrigerate until set, 15–20 minutes. Store airtight.</li>
     </ol>
+    </section>
+    </div>
   </article>
   <article id="cake-mix-peppermint-bark">
     <h2>Cake Mix Peppermint Bark Cookies</h2>
@@ -84,6 +116,8 @@
       <span><b>Cal</b> 183 each</span>
     </div>
 
+    <div class="cols">
+    <section class="col-ing">
     <h3>Ingredients</h3>
     <ul class="ing">
       <li>1 (15.25-oz) box devil's food cake mix</li>
@@ -94,7 +128,9 @@
       <li>Cooking spray</li>
       <li>1 (8-oz) bag crushed peppermints</li>
     </ul>
+    </section>
 
+    <section class="col-dir">
     <h3>Directions</h3>
     <ol class="steps">
       <li>In a large bowl, whisk cake mix, eggs, butter, and oil until just combined. (The dough will be very thick and stick to the whisk.) Switch to a spatula and mix until smooth. Fold in chocolate. Cover and refrigerate until chilled, about 10 minutes.</li>
@@ -103,6 +139,8 @@
       <li>Gently press the tops down with your palm to slightly flatten. Bake 3 minutes. Remove pans and bang them against a solid surface (stove or wooden cutting board) about 6 times to help the cookies spread. Bake until no longer glossy on top but still soft and moist inside, about 3 minutes more.</li>
       <li>Cool on the sheets 5–10 minutes, then move to a wire rack to cool completely.</li>
     </ol>
+    </section>
+    </div>
   </article>
 </main>
 <script>
