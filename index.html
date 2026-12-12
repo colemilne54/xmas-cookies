@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Cookies</title>
+<style>
+  :root { --red:#b3262e; --ink:#2a2220; --paper:#fffaf3; --line:#eadfd0; --muted:#7a6b63; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+         font:18px/1.5 Georgia, "Times New Roman", serif; }
+  main { max-width:680px; margin:0 auto; padding:24px 18px 64px; }
+  h1 { font-size:1.9rem; margin:0 0 4px; color:var(--red); }
+  .sub { color:var(--muted); margin:0 0 20px; font-style:italic; }
+  nav { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px; }
+  nav a { padding:6px 14px; border:1px solid var(--red); border-radius:99px;
+          color:var(--red); text-decoration:none; font-size:.9rem; }
+  nav a:hover { background:var(--red); color:#fff; }
+  article { margin-bottom:56px; scroll-margin-top:16px; }
+  h2 { font-size:1.5rem; margin:0 0 10px; border-bottom:2px solid var(--red); padding-bottom:6px; }
+  .meta { display:flex; gap:20px; flex-wrap:wrap; color:var(--muted); font-size:.9rem; margin-bottom:18px; }
+  .meta b { color:var(--ink); }
+  h3 { font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--red); margin:24px 0 8px; }
+  ul.ing { list-style:none; padding:0; margin:0; }
+  ul.ing li { padding:8px 0; border-bottom:1px solid var(--line); cursor:pointer; }
+  ul.ing li::before { content:"○"; color:var(--red); margin-right:10px; }
+  ul.ing li.done { color:#aaa; text-decoration:line-through; }
+  ul.ing li.done::before { content:"●"; }
+  ol.steps { padding-left:0; margin:0; list-style:none; counter-reset:s; }
+  ol.steps li { counter-increment:s; padding:10px 0 10px 40px; position:relative; border-bottom:1px solid var(--line); cursor:pointer; }
+  ol.steps li::before { content:counter(s); position:absolute; left:0; top:10px; width:28px; height:28px;
+          border-radius:50%; background:var(--red); color:#fff; text-align:center; line-height:28px; font-size:.85rem; }
+  ol.steps li.done { opacity:.4; }
+  .tip { color:var(--muted); font-size:.85rem; margin-top:8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Christmas Cookies</h1>
+  <p class="sub">Tap an ingredient or step to cross it off.</p>
+
+  <nav>
+    <a href="#peppermint-meringue">Peppermint Meringue</a>
+  </nav>
+
+  <article id="peppermint-meringue">
+    <h2>Peppermint Meringue</h2>
+    <div class="meta">
+      <span><b>Yields</b> 35–40</span>
+      <span><b>Prep</b> 15 min</span>
+      <span><b>Total</b> 4 hr 30 min</span>
+    </div>
+
+    <h3>Ingredients</h3>
+    <ul class="ing">
+      <li>4 egg whites</li>
+      <li>¼ tsp cream of tartar</li>
+      <li>¼ tsp kosher salt</li>
+      <li>1 cup (200 g) granulated sugar</li>
+      <li>½ tsp peppermint extract</li>
+      <li>Red gel food coloring</li>
+      <li>1 cup (155 g) semi-sweet chocolate chips</li>
+      <li>5 small peppermint canes or candies (70 g)</li>
+    </ul>
+
+    <h3>Directions</h3>
+    <ol class="steps">
+      <li>Preheat oven to 200°. Line two sheet pans with parchment paper.</li>
+      <li>In a stand mixer with the whisk attachment, combine egg whites, cream of tartar, and salt. Beat on medium until foamy and soft peaks form, about 1 minute. With the mixer running, slowly add sugar 1 tablespoon at a time, then increase to high and beat until thick, marshmallow-like, and holding firm peaks, 4–6 minutes. Beat in peppermint extract.</li>
+      <li>Fit a large disposable piping bag with a large tip and fold the top back into a cuff. With a small paint brush, paint a few thin vertical stripes of red food coloring inside the bag. Rest the bag in an empty glass, scrape the meringue in with a rubber spatula, then fold back and twist the top to seal.</li>
+      <li>Pipe 2" cookies on the prepared pans, 1" apart. Bake until very crisp and hard to the touch, 1½–2 hours. Turn off the oven and leave cookies in until completely cool, about 2 hours.</li>
+      <li>Pulse peppermints in a mini food processor until finely broken up. (Or crush in a ziptop bag with a mallet or rolling pin.) Transfer to a small bowl.</li>
+      <li>Microwave chocolate chips in 30-second intervals, stirring between each, until melted and smooth.</li>
+      <li>One cookie at a time, dip the bottom in chocolate and let the excess drip off. Sprinkle with crushed peppermints and return to the baking sheet. Refrigerate until set, 15–20 minutes. Store airtight.</li>
+    </ol>
+  </article>
+</main>
+<script>
+  document.querySelectorAll('ul.ing li, ol.steps li').forEach(li =>
+    li.addEventListener('click', () => li.classList.toggle('done')));
+</script>
+</body>
+</html>
