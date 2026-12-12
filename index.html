@@ -262,7 +262,9 @@
     }
 
     if (!('wakeLock' in navigator)) {
-      btn.hidden = true;
+      // iPadOS older than 16.4 has no wake lock
+      btn.disabled = true; btn.style.opacity = .5;
+      note.hidden = false; note.textContent = "Recipe mode needs iPadOS 16.4 or newer. Update the iPad, or set Settings > Display & Brightness > Auto-Lock to Never.";
       return;
     }
     btn.addEventListener('click', async () => {
